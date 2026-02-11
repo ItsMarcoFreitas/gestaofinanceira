@@ -9,22 +9,30 @@ import {
   X,
   LogOut,
   TrendingUp,
+  Bell,
 } from "lucide-react";
 import { useState } from "react";
 import ThemeToggle from "./ThemeToggle";
 import { useAuth } from "../contexts/AuthContext";
+import { useAlertContext } from "../contexts/AlertContext";
+import PulsingBadge from "./PulsingBadge";
 
 const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const location = useLocation();
   const { logout, currentUser } = useAuth();
+  const { unreadCount } = useAlertContext();
 
+  console.log("🔔 Layout unreadCount:", unreadCount);
+
+  // Move hooks to the top
   const navigation = [
     { name: "Dashboard", href: "/", icon: LayoutDashboard },
     { name: "Transações", href: "/transactions", icon: Receipt },
     { name: "Categorias", href: "/categories", icon: Tags },
     { name: "Investimentos", href: "/investments", icon: TrendingUp },
     { name: "Relatórios", href: "/reports", icon: BarChart3 },
+    { name: "Alertas", href: "/alerts", icon: Bell },
   ];
 
   return (
@@ -71,7 +79,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   }`}
                   onClick={() => setSidebarOpen(false)}
                 >
-                  <item.icon className="mr-3 h-5 w-5" />
+                  <div className="relative mr-3">
+                    <item.icon className="h-5 w-5" />
+                    {item.name === "Alertas" && unreadCount > 0 && (
+                      <PulsingBadge count={unreadCount} />
+                    )}
+                  </div>
                   {item.name}
                 </NavLink>
               );
@@ -101,7 +114,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                     : "text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
                 }`}
               >
-                <item.icon className="mr-3 h-5 w-5" />
+                <div className="relative mr-3">
+                  <item.icon className="h-5 w-5" />
+                  {item.name === "Alertas" && unreadCount > 0 && (
+                    <PulsingBadge count={unreadCount} />
+                  )}
+                </div>
                 {item.name}
               </NavLink>
             );

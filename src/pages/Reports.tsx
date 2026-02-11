@@ -99,16 +99,19 @@ const Reports: React.FC = () => {
 
       const categoryExpenses = currentMonthTransactions
         .filter((t) => t.type === "expense")
-        .reduce((acc, t) => {
-          const category = allCategories.find((c) => c.id === t.category);
-          const categoryName = category?.name || "Outros";
-          acc[categoryName] = (acc[categoryName] || 0) + t.amount;
-          return acc;
-        }, {} as Record<string, number>);
+        .reduce(
+          (acc, t) => {
+            const category = allCategories.find((c) => c.id === t.category);
+            const categoryName = category?.name || "Outros";
+            acc[categoryName] = (acc[categoryName] || 0) + t.amount;
+            return acc;
+          },
+          {} as Record<string, number>,
+        );
 
       const totalExpense = Object.values(categoryExpenses).reduce(
         (sum, amount) => sum + amount,
-        0
+        0,
       );
       const categoryBreakdown = Object.entries(categoryExpenses)
         .map(([category, amount]) => ({
@@ -149,9 +152,11 @@ const Reports: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Relatórios</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+          Relatórios
+        </h1>
         <div className="flex items-center gap-2">
-          <Calendar className="h-4 w-4 text-gray-500" />
+          <Calendar className="h-4 w-4 text-gray-500 dark:text-gray-400" />
           <select
             value={selectedPeriod}
             onChange={(e) => setSelectedPeriod(parseInt(e.target.value))}
@@ -172,7 +177,9 @@ const Reports: React.FC = () => {
               <DollarSign className="h-6 w-6 text-gray-400" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Saldo Total</p>
+              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                Saldo Total
+              </p>
               <p
                 className={`text-2xl font-bold ${
                   totalBalance >= 0 ? "text-success-600" : "text-danger-600"
@@ -190,7 +197,7 @@ const Reports: React.FC = () => {
               <TrendingUp className="h-6 w-6 text-success-500" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">
+              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                 Receitas Totais
               </p>
               <p className="text-2xl font-bold text-success-600">
@@ -206,7 +213,7 @@ const Reports: React.FC = () => {
               <TrendingDown className="h-6 w-6 text-danger-500" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">
+              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
                 Despesas Totais
               </p>
               <p className="text-2xl font-bold text-danger-600">
@@ -222,7 +229,9 @@ const Reports: React.FC = () => {
               <BarChart className="h-6 w-6 text-primary-500" />
             </div>
             <div className="ml-4">
-              <p className="text-sm font-medium text-gray-600">Média Mensal</p>
+              <p className="text-sm font-medium text-gray-600 dark:text-gray-400">
+                Média Mensal
+              </p>
               <p className="text-2xl font-bold text-primary-600">
                 {formatCurrency(totalBalance / selectedPeriod)}
               </p>

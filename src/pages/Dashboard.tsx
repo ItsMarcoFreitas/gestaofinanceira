@@ -10,6 +10,7 @@ import {
   Wallet,
   Target,
   Sparkles,
+  Bell,
 } from "lucide-react";
 import { firestoreService } from "../firebase/firestore";
 import {
@@ -17,13 +18,19 @@ import {
   FinancialSummary,
   CategoryData,
   Category,
+  Alert,
 } from "../types";
 import { format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useAuth } from "../contexts/AuthContext";
+import { useNotification } from "../hooks/useNotification";
+import AlertsList from "../components/AlertsList";
+import UpcomingBillsWarning from "../components/UpcomingBillsWarning";
+import { useUpcomingBills } from "../hooks/useUpcomingBills";
 
 const Dashboard: React.FC = () => {
   const { currentUser } = useAuth();
+  const { upcomingBills, refreshUpcomingBills } = useUpcomingBills();
   const [summary, setSummary] = useState<FinancialSummary>({
     totalIncome: 0,
     totalExpense: 0,
@@ -592,6 +599,24 @@ const Dashboard: React.FC = () => {
               </p>
             </div>
           )}
+        </div>
+      </div>
+
+      {/* Upcoming Bills Warning */}
+      <div className="lg:col-span-3">
+        <UpcomingBillsWarning upcomingBills={upcomingBills} />
+      </div>
+
+      {/* Alerts Section */}
+      <div className="lg:col-span-3">
+        <div className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-2">
+              <Bell className="h-5 w-5 text-blue-500" />
+              Alertas e Lembretes
+            </h3>
+          </div>
+          <AlertsList showOnlyUnread={true} maxItems={3} />
         </div>
       </div>
     </div>

@@ -147,7 +147,9 @@ const Transactions: React.FC = () => {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Transações</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100">
+          Transações
+        </h1>
         <button
           onClick={() => setShowForm(true)}
           className="btn btn-primary flex items-center gap-2"
