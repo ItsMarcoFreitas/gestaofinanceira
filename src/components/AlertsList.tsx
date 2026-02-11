@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Bell, Filter, CheckCircle } from "lucide-react";
+import { Bell, CheckCircle } from "lucide-react";
 import { firestoreService } from "../firebase/firestore";
 import { Alert } from "../types";
 import { useAuth } from "../contexts/AuthContext";

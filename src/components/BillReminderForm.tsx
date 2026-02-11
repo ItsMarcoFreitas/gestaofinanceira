@@ -1,13 +1,5 @@
 import React, { useState, useEffect } from "react";
-import {
-  Calendar,
-  DollarSign,
-  Tag,
-  AlertCircle,
-  Plus,
-  X,
-  Repeat,
-} from "lucide-react";
+import { Calendar, DollarSign, Tag, Plus, X, Repeat } from "lucide-react";
 import { firestoreService } from "../firebase/firestore";
 import { BillReminder, Category } from "../types";
 import { useAuth } from "../contexts/AuthContext";

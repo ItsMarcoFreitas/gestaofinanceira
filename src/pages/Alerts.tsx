@@ -1,15 +1,7 @@
 import React, { useState, useEffect } from "react";
-import {
-  Bell,
-  Plus,
-  RefreshCw,
-  Calendar,
-  DollarSign,
-  AlertTriangle,
-  Settings,
-} from "lucide-react";
+import { Bell, Plus, Settings, Calendar } from "lucide-react";
 import { firestoreService } from "../firebase/firestore";
-import { Alert, BillReminder } from "../types";
+import { BillReminder } from "../types";
 import { useAuth } from "../contexts/AuthContext";
 import { useNotification } from "../hooks/useNotification";
 import { useBudgetMonitor } from "../hooks/useBudgetMonitor";
@@ -33,7 +25,6 @@ const Alerts: React.FC = () => {
     null,
   );
   const [reminders, setReminders] = useState<BillReminder[]>([]);
-  const [loading, setLoading] = useState(true);
   const [alertsKey, setAlertsKey] = useState(0); // Force re-render of AlertsList
 
   useEffect(() => {
@@ -52,8 +43,6 @@ const Alerts: React.FC = () => {
       setReminders(remindersData);
     } catch (error) {
       console.error("Erro ao carregar lembretes:", error);
-    } finally {
-      setLoading(false);
     }
   };
 

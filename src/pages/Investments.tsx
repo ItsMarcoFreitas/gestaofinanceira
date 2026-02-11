@@ -2,11 +2,12 @@ import React, { useState, useEffect } from "react";
 import {
   TrendingUp,
   DollarSign,
-  PiggyBank,
   Plus,
-  Target,
-  Wallet,
   Trash2,
+  Edit2,
+  Wallet,
+  Target,
+  PiggyBank,
 } from "lucide-react";
 import { firestoreService } from "../firebase/firestore";
 import { useAuth } from "../contexts/AuthContext";

@@ -18,12 +18,10 @@ import {
   FinancialSummary,
   CategoryData,
   Category,
-  Alert,
 } from "../types";
 import { format, startOfMonth, endOfMonth, isWithinInterval } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { useAuth } from "../contexts/AuthContext";
-import { useNotification } from "../hooks/useNotification";
 import AlertsList from "../components/AlertsList";
 import UpcomingBillsWarning from "../components/UpcomingBillsWarning";
 import { useUpcomingBills } from "../hooks/useUpcomingBills";
