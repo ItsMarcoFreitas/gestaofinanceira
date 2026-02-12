@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { firestoreService } from "../firebase/firestore";
-import { Category, Transaction } from "../types";
 import { useAuth } from "../contexts/AuthContext";
 import { useAlertContext } from "../contexts/AlertContext";
 

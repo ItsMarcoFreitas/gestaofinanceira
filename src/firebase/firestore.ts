@@ -1,18 +1,13 @@
 import {
   collection,
   doc,
-  addDoc,
   getDocs,
-  getDoc,
   updateDoc,
   deleteDoc,
   setDoc,
   query,
   where,
-  orderBy,
-  limit as limitFn,
   Timestamp,
-  serverTimestamp,
 } from "firebase/firestore";
 import { db } from "./config";
 import { Transaction, Category, BillReminder, Alert } from "../types";
@@ -22,7 +17,6 @@ const TRANSACTIONS_COLLECTION = "transactions";
 const CATEGORIES_COLLECTION = "categories";
 const INVESTMENTS_COLLECTION = "investments";
 const BILL_REMINDERS_COLLECTION = "billReminders";
-const BUDGET_ALERTS_COLLECTION = "budgetAlerts";
 const ALERTS_COLLECTION = "alerts";
 
 export const firestoreService = {

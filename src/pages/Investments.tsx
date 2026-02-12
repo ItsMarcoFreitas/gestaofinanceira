@@ -4,7 +4,6 @@ import {
   DollarSign,
   Plus,
   Trash2,
-  Edit2,
   Wallet,
   Target,
   PiggyBank,
@@ -59,7 +58,7 @@ export default function Investments() {
     }
   };
 
-  const handleDeleteInvestment = async (id: string, name: string) => {
+  const handleDeleteClick = async (id: string, name: string) => {
     if (!window.confirm(`Tem certeza que deseja remover "${name}"?`)) {
       return;
     }
@@ -72,13 +71,6 @@ export default function Investments() {
       console.error("Erro ao remover investimento:", error);
       alert("Erro ao remover investimento. Tente novamente.");
     }
-  };
-
-  const deleteInvestment = handleDeleteInvestment;
-
-  const handleDeleteClick = (id: string, name: string) => {
-    setInvestmentToDelete({ id, name });
-    setShowDeleteModal(true);
   };
 
   const confirmDelete = async () => {

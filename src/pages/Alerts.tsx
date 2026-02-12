@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Bell, Plus, Settings, Calendar } from "lucide-react";
+import { Bell, Plus, Settings, Calendar, RefreshCw } from "lucide-react";
 import { firestoreService } from "../firebase/firestore";
 import { BillReminder } from "../types";
 import { useAuth } from "../contexts/AuthContext";

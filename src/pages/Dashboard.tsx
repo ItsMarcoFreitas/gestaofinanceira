@@ -28,7 +28,7 @@ import { useUpcomingBills } from "../hooks/useUpcomingBills";
 
 const Dashboard: React.FC = () => {
   const { currentUser } = useAuth();
-  const { upcomingBills, refreshUpcomingBills } = useUpcomingBills();
+  const { upcomingBills } = useUpcomingBills();
   const [summary, setSummary] = useState<FinancialSummary>({
     totalIncome: 0,
     totalExpense: 0,
